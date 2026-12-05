@@ -1,0 +1,52 @@
+# Dr. Tahmina Sultana Nila: Apache rules for cPanel shared hosting. The site is plain static files.
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Always use https and the address without www.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{HTTP_HOST} ^(www\.)?drtahminasultananila\.com$ [NC]
+  RewriteRule ^ https://drtahminasultananila.com%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTP_HOST} ^www\.drtahminasultananila\.com$ [NC]
+  RewriteRule ^ https://drtahminasultananila.com%{REQUEST_URI} [R=301,L]
+
+  # The site opens in English.
+  RewriteRule ^$ /en/ [R=302,L]
+</IfModule>
+
+# Friendly page-not-found screens, in the visitor's language.
+ErrorDocument 404 /en/not-found/index.html
+<If "%{REQUEST_URI} =~ m#^/bn(/|$)#">
+  ErrorDocument 404 /bn/not-found/index.html
+</If>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "frame-src https://www.google.com https://www.youtube-nocookie.com https://*.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self'"
+
+  # Pages stay fresh. Next.js gives its build files unique names, so they can be cached for a long time.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml text/plain application/xml text/xml
+</IfModule>

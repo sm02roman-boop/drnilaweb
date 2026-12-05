@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+/* Clean light system: white surfaces, one brand colour from the logo, soft glass on the elements that float. */
+@theme {
+  --color-canvas: #fbfafc;
+  --color-surface: #f5f2f8;
+  --color-ink: #0f172a;
+  --color-body: #475569;
+  --color-muted: #5b6779;
+  --color-hairline: #e7e5ee;
+  --color-accent: #a61e5e;
+  --color-accent-strong: #8a1650;
+  --color-accent-soft: #fbeef4;
+  --color-on-accent: #ffffff;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fef3f2;
+
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px rgb(15 23 42 / 0.06);
+  --shadow-float: 0 2px 4px rgb(15 23 42 / 0.05), 0 18px 44px rgb(15 23 42 / 0.12);
+
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --breakpoint-xl: 76rem;
+}
+
+html[lang="en"] {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+}
+
+html[lang="bn"] {
+  --font-sans: var(--font-hind-siliguri), var(--font-figtree), sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+    background: var(--color-canvas);
+  }
+
+  body {
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  html[lang="bn"] body {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-ink);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  h3,
+  h4 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  html[lang="bn"] h1,
+  html[lang="bn"] h2,
+  html[lang="bn"] h3,
+  html[lang="bn"] h4 {
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+
+  em {
+    color: var(--color-accent);
+    font-style: normal;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  button,
+  summary,
+  select,
+  label[for] {
+    cursor: pointer;
+  }
+}
+
+/* Pale colour behind everything, which is what gives the glass something to frost. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(40rem 32rem at 88% -6%, rgb(244 190 215 / 0.45), transparent 70%),
+    radial-gradient(38rem 30rem at -6% 18%, rgb(187 230 224 / 0.5), transparent 70%),
+    radial-gradient(36rem 30rem at 100% 80%, rgb(216 205 240 / 0.3), transparent 70%);
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 48rem) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  .section {
+    padding-block: 3.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .section {
+      padding-block: 5.5rem;
+    }
+  }
+
+  .display-xl {
+    font-size: clamp(2.375rem, 5vw, 4rem);
+    line-height: 1.06;
+  }
+
+  .display-lg {
+    font-size: clamp(2rem, 3.8vw, 3rem);
+  }
+
+  .display-md {
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+  }
+
+  html[lang="bn"] .display-xl {
+    font-size: clamp(2.125rem, 4.4vw, 3.5rem);
+    line-height: 1.3;
+  }
+
+  html[lang="bn"] .display-lg {
+    font-size: clamp(1.75rem, 3.2vw, 2.625rem);
+  }
+
+  /* Small pill label above a heading. */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3125rem 0.75rem;
+    border-radius: 9999px;
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  /* Frosted surface, kept to elements that float over other content. */
+  .glass {
+    background: rgb(255 255 255 / 0.68);
+    border: 1px solid rgb(255 255 255 / 0.85);
+    box-shadow: var(--shadow-float);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    backdrop-filter: blur(16px) saturate(170%);
+  }
+
+  /* Everyday content card. Solid enough to read easily and cheap to scroll. */
+  .panel {
+    background: rgb(255 255 255 / 0.86);
+    border: 1px solid var(--color-hairline);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .card-link {
+    transition:
+      transform 200ms var(--ease-soft),
+      box-shadow 200ms var(--ease-soft),
+      border-color 200ms var(--ease-soft);
+  }
+
+  @media (hover: hover) {
+    .card-link:hover {
+      transform: translateY(-2px);
+      border-color: rgb(166 30 94 / 0.35);
+      box-shadow: var(--shadow-float);
+    }
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid #c3c8d4;
+    border-radius: 0.75rem;
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 1rem;
+    transition:
+      border-color 150ms var(--ease-soft),
+      box-shadow 150ms var(--ease-soft);
+  }
+
+  .field:hover {
+    border-color: #8d95a6;
+  }
+
+  .field:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgb(166 30 94 / 0.14);
+    outline: none;
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+}
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .glass {
+    background: #fff;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 22%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
